@@ -90,7 +90,7 @@ def main(page: ft.Page):
                     ft.Column([txt_titulo, txt_anio, txt_generos, txt_rating], expand=True)
                    ], alignment="start"),
             
-            # Fondo gris oscuro en HEX
+            # Fondo gris oscuro en HEXADECIMAL (porque creo que es el único que se puede usar pa poner colores)
             ft.Container(content=txt_plot, padding=10, bgcolor="#222222", border_radius=10)
         ]
     )
@@ -102,7 +102,7 @@ def main(page: ft.Page):
 
         if not nombre_seleccionado:
             estado_msg.value = "⚠️ Por favor selecciona una película primero."
-            estado_msg.color = "#FFA500" # Orange
+            estado_msg.color = "#FFA500" # Un naranjita acá bien bonito
             page.update()
             return
 
@@ -142,18 +142,13 @@ def main(page: ft.Page):
         width=400
     )
     
-    # ---------------------------------------------------------------
-    # SOLUCIÓN DEFINITIVA V2:
-    # Usamos ft.Alignment(0, 0) en lugar de ft.alignment.center
-    # Usamos Colores HEX
-    # ---------------------------------------------------------------
     btn_ver = ft.Container(
         content=ft.Text("Ver Detalles", color="#FFFFFF", weight="bold"),
         on_click=evento_boton_ver,
-        bgcolor="#1976D2", # Azul bonito
+        bgcolor="#1976D2", # Azul bonito así bien acá
         padding=10,
         border_radius=5,
-        alignment=ft.Alignment(0, 0), # <--- ESTO ES LO QUE FALLABA, AHORA ESTÁ MANUAL
+        alignment=ft.Alignment(0, 0),
         ink=True,
         width=150
     )
